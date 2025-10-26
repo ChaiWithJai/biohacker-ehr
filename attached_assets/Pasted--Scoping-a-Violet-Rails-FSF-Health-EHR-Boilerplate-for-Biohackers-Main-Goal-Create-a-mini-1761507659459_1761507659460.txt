@@ -1,0 +1,94 @@
+# Scoping a Violet Rails + FSF Health EHR Boilerplate for Biohackers
+
+**Main Goal:**  
+Create a minimal, extensible open-source EHR boilerplate (Rails backend, JS frontends) that biohacker/healthtech teams can extend for commercial use. Focus is on **building a rock-solid foundation with Violet Rails and Free Software Foundation assets**, so a small team can ship real clinical features quickly, then scale.
+
+***
+
+## Atomic Product Requirements
+
+### 1. **User Management & Multi-Tenancy**
+- **Out-of-the-box:** Violet Rails provides user authentication, role-based permissions, and multi-tenancy via subdomains.[1][2]
+- **Work for team:** Customize roles (admin, clinician, researcher, patient), add team/org views (biohacker group as tenant).
+
+### 2. **EHR Data Model & CRUD**
+- **Base Tools:** FSF’s GNU Health, OpenMRS or OpenEMR modules define core medical models: patient, encounter, observation, condition, medication, lab.[3][4][5][6]
+- **Work for team:** Re-implement (or wrap/integrate via API) basic CRUD for these resources in Rails—focus on FHIR-compliant JSON schema, and keep extensible for custom trackers (sleep, genomics).
+
+### 3. **Frontend Templates**
+- **Out-of-the-box:** Violet Rails has built-in CMS/blog/forum, and support for React/Vue frontends.
+- **Work for team:** Scaffold a dashboard (SPA or Rails views) showing patient list, encounter timeline, and labs. Include forms for biohacker data tracking (customizable fields), and build reusable form generator that supports FSF standards.
+
+### 4. **API Layer (FHIR, REST)**
+- **Base Tools:** FSF-centric EHRs support FHIR API or HL7 adapters.[6][3]
+- **Work for team:** Expose FHIR-ready endpoints using Rails API mode, making EHR data interoperable (export/import to wearables, other systems).
+
+### 5. **Extensibility**
+- **Base Tools:** Violet Rails supports plugin/extensible architecture.[2][1]
+- **Work for team:** Document how to add new modules (JS frontends, data science integrations, AI tools, extra resources). Example: a plug-and-play module for supplement tracking, genomics, or exercise logs.
+
+### 6. **Security, Privacy, and User Ownership**
+- **Principles:** Everything open source/GPL or AGPL, hardened defaults from FSF’s recommendations, user-level data export and deletion.[7][8]
+- **Work for team:** Implement audit trails, activity log, and explicit “export/delete my record” with one click.
+
+### 7. **Community Features**
+- **Base Tools:** Violet Rails includes forum features and CMS.[2]
+- **Work for team:** Scaffold knowledge-sharing (FAQ, guides, blog) and peer collaboration.
+
+***
+
+## Scoping Dev Work for a Tiny Team
+
+- **Rails Backend (2 devs):**  
+  - Extend Violet Rails user/tenant engine
+  - Build EHR models (wrap from GNU Health/OpenMRS via API or direct models)
+  - Scaffold FHIR-compliant REST API and device data hooks
+
+- **JS Frontend (1 dev):**  
+  - Dashboards/views: Patient timeline, encounter details, lab/test inputs  
+  - Reusable form generator  
+  - Simple SPA for admin/clinician functions
+
+- **Integration/DevOps (1 part-time):**  
+  - Dockerize stack, templates for deployment  
+  - Set up CI/CD, test automation  
+  - Write plugin/extension docs
+
+**Expected Timeline:**  
+- **Baseline MVP:** 4–6 weeks, including meetings, integration, and basic tests  
+- **Extension Ready:** Add new modules/trackers via documented patterns (1–2 additional weeks per feature)
+
+***
+
+## Tooling: What’s Used & How
+
+| Requirement      | Violet Rails      | FSF/EHR Toolkit           | Team Tasks |
+|------------------|------------------|---------------------------|-------------------------------------------------|
+| User mgmt/tenancy| Built-in out-of-box |                           | Customize roles, org views                      |
+| EHR CRUD/models  | Scaffold & APIs     | Reference GNU Health/EMR models[3][5][6] | Implement CRUD, map FHIR schemas                |
+| UI/dashboard     | CMS, blocks         |                           | React/Vue SPA, form generator                   |
+| API layer        | API-ready, extendable| FHIR/H7 adapters[3]      | Wire up endpoints, middleware                   |
+| Extension/plugin | Plugin arch         |                           | Write module docs, demo plugins                 |
+| Security/privacy | Hardened templates  | FSF recommendations[7][8] | Audit log, data export/delete                   |
+| Community/forum  | CMS/blog/forum      |                           | Scaffold guides, FAQ                            |
+
+***
+
+## Accomplishing the Scope
+
+1. **Fork Violet Rails:** Clone, set up multi-tenancy, scaffold base EHR models.
+2. **Integrate FSF Tools:** Use APIs or port models from GNU Health/OpenMRS. Reference open source JS libraries for health data viz/forms.
+3. **Document Everything:** Create plugin/module guides early—make it clear how to extend for custom or commercial domains.
+4. **Package & Ship:** Containerize (Docker), set up CI/CD, ship MVP with demo data/schema, and sample extension (e.g. “Supplement Tracker”).
+
+**In summary:**  
+**A tiny team can stand up a boilerplate EHR by extending Violet Rails for user management and CMS, reusing core FSF/GNU Health models for clinical depth, and building API/frontends for fast hackability. Focus is on extensibility, clear docs, and open standards first—enabling rapid commercial development upon this OSS foundation**.[5][8][1][3][6][7][2]
+
+[1](https://github.com/restarone/violet_rails)
+[2](https://blog.restarone.com/meet-violet-rails-535cd962449e)
+[3](https://www.fsf.org/bulletin/2020/spring/gnu-health-embedded)
+[4](https://pmc.ncbi.nlm.nih.gov/articles/PMC3950260/)
+[5](https://www.reddit.com/r/HealthInformatics/comments/1lvj3zf/what_is_the_best_stack_to_build_an_ehr_is_there/)
+[6](https://sourceforge.net/directory/electronic-health-record-ehr/)
+[7](https://www.fsf.org/bulletin/2025/spring/free-software-can-strengthen-the-us-healthcare-system)
+[8](https://www.fsf.org/blogs/community/software-that-supports-your-body-should-always-respect-your-freedom)
