@@ -1,0 +1,40 @@
+GNU AFFERO GENERAL PUBLIC LICENSE
+Version 3, 19 November 2007
+
+Copyright (C) 2025 Violet Health EHR Contributors
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as published
+by the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+---
+
+ADDITIONAL TERMS UNDER SECTION 7 OF THE AGPL:
+
+Healthcare Data Notice:
+This software is designed to handle healthcare data. Users and developers
+must ensure compliance with applicable healthcare privacy regulations
+(HIPAA, GDPR, etc.) when deploying this software in production.
+
+User Freedom Notice:
+In accordance with Free Software Foundation principles, this software
+respects user freedom and healthcare data ownership. Any modifications
+or derivatives must preserve these freedoms.
+
+Network Use Notice:
+As this is AGPL-licensed software, if you run a modified version of this
+software on a server and let others interact with it, you must provide
+the source code of your modified version to those users.
+
+---
+
+Full license text: https://www.gnu.org/licenses/agpl-3.0.txt
